@@ -1,16 +1,54 @@
-# React + Vite
+# Merkit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Article publishing and digital time capsules**
 
-Currently, two official plugins are available:
+Merkit lets people publish articles today or schedule multimedia content for a future date. Readers can search for articles and explore content by location on a map. The platform also includes AI chat, user profiles, and notifications.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How time capsules work
 
-## React Compiler
+Imagine writing down your predictions for the coming year. You can put them in a digital time capsule, add media, and choose a delivery date. When that date arrives, Merkit’s backend handles delivery, even if you’ve closed the browser.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Create** a capsule with the content and media you want to preserve.
+2. **Schedule** it by choosing when the content should be delivered.
+3. **Revisit** your predictions after delivery and compare them with what happened.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Feature | What you can do |
+| --- | --- |
+| Articles | Write and publish articles for readers to discover. |
+| Digital time capsules | Combine text and media and schedule delivery for a future date. |
+| Search and maps | Find content by searching or exploring a location on the map. |
+| AI chat | Ask questions and exchange messages with an AI assistant. |
+| Profiles and notifications | Manage your profile and review notifications. |
+
+## Architecture
+
+The React frontend communicates with a Java Spring Boot backend through REST APIs. Spring MVC handles incoming requests, while Spring Data JPA manages access to MySQL. Scheduled delivery runs on the server independently of the browser.
+
+```mermaid
+flowchart TD
+    UI["React web app"] -->|REST requests| MVC["Spring MVC controllers"]
+    MVC --> Services["Spring Boot services"]
+    Scheduler["Scheduled delivery"] --> Services
+    Services --> JPA["Spring Data JPA"]
+    JPA --> DB[("MySQL")]
+```
+
+## Source code
+
+| Repository | Responsibility |
+| --- | --- |
+| [merkit](https://github.com/Satyamverma2604/merkit) | React and Vite frontend for publishing, discovery, chat, and capsule creation |
+| [merkit-server](https://github.com/Satyamverma2604/merkit-server) | Spring Boot REST APIs, data access, and scheduled delivery |
+
+To check out both parts of the application side by side, run the following commands from your development directory.
+
+```bash
+git clone https://github.com/Satyamverma2604/merkit.git
+git clone https://github.com/Satyamverma2604/merkit-server.git
+```
+
+## Author
+
+[Satyam Verma](https://github.com/Satyamverma260
